@@ -5,6 +5,7 @@
 - Test plan: none. `create-testplan` was run for S-001–S-003 only, so this report maps tests straight to the story's ACs and there are no TC-ids or F-ids.
 
 ## Commands run
+- GitHub Actions on `Dejan7704/AI-Workflow` PR #1 (ubuntu-latest, Node 26): **success**, all steps green (covers AC 14).
 - `npx vitest run src/test/scaffold.test.ts` → 11 passed (new tests).
 - Mutation check on the new tests: added a `localStorage` call to `src/App.tsx` and set `strictPort: false` → 2 failed as expected (AC 1, AC 12); files restored byte for byte.
 - `npm run ci` (= `npm run typecheck && npm test && npm run build && npm run check:no-mock && npm run e2e`) → exit 0:
@@ -30,7 +31,7 @@
 | 11 | — | — | `scripts/check-no-mock.test.ts` › "AC 11" (4 tests: pass, worker file fails, fake client fails, missing folder); `npm run check:no-mock` on the real `dist/` → OK; on `dist-mock/` → exit 1 | ✅ Pass |
 | 12 | — | — | Mock mode: `smoke.spec.ts` › "AC 12: nothing is written to browser storage (apart from MSW's tab-id list)" (Chromium + WebKit). Real mode: `scaffold.test.ts` › "AC 12 (real mode): no file in src/ outside mock and test code references a storage API" | ✅ Pass (AC amended, see risks) |
 | 13 | — | — | `scaffold.test.ts` › "AC 13" (3 tests: `.env.example`, `.env.local` ignored, folder and file layout) | ✅ Pass |
-| 14 | — | — | `.github/workflows/ci.yml` runs the same steps as `npm run ci`, which passes locally. **Not yet run on GitHub** (nothing pushed). | ⚠️ Partly verified |
+| 14 | — | — | `.github/workflows/ci.yml` ran on [PR #1 in the fork](https://github.com/Dejan7704/AI-Workflow/pull/1): [run 47919839346](https://github.com/Dejan7704/AI-Workflow/actions/runs/47919839346), 2026-12-07, **success**. Every step passed: `npm ci`, Playwright install `--with-deps` (Chromium + WebKit), typecheck, `npm test`, real build, `check:no-mock`, E2E. | ✅ Pass |
 
 ## Gaps filled
 - AC 1, 2, 3 and 13 were covered only by manual checks or inspection. They now have automated regression tests in `src/test/scaffold.test.ts`.
@@ -41,7 +42,6 @@
 - None in this run. During `implement-story` the AC 12 E2E test failed on MSW's `msw:active-clients:*` Cache API entry; resolved by amending AC 12 (see the story's Implementation notes).
 
 ## Remaining risks / follow-ups
-- **AC 14:** push the branch to GitHub and confirm the first CI run is green. The workflow installs Playwright with `--with-deps` on Ubuntu, which hasn't been tried yet. Status stays short of Done until then.
 - **AC 12 amendment:** in mock mode, MSW keeps one Cache API entry of browser-tab ids. The test checks that it holds no token or inventory data. The owner should confirm the amended wording; the alternative is patching MSW's worker.
 - **`architecture.md`:** the sentence about excluding `public/mockServiceWorker.js` is out of date (the worker comes from `msw/vite` in mock builds only). Suggest a one-line update.
 - **The strict AC 12 E2E check isn't run on the real build:** the real build can't sign in without Google (S-014). It is covered by the static source check instead.

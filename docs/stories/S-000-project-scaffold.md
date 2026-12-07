@@ -4,7 +4,7 @@
 Chore
 
 ## Status
-Tested: ACs 1–13 pass; AC 14 pending the first CI run on GitHub. See [S-000-project-scaffold-test.md](S-000-project-scaffold-test.md).
+Done. All 14 ACs pass; AC 14 verified by the GitHub Actions run on PR #1. See [S-000-project-scaffold-test.md](S-000-project-scaffold-test.md).
 
 ## Summary
 As the developer, I have a runnable project with the pinned stack, the full test harness and a **mock Google mode**. With it, every product story from S-001 to S-013 can be built, tested and demoed with no Google Cloud project and no registered origin. Without it, the first story would have to set up the tooling and OAuth at the same time. The owner gets no new feature from this story, but every later story is faster and safer to build.
@@ -61,7 +61,7 @@ As the developer, I have a runnable project with the pinned stack, the full test
 | 11 | `scripts/check-no-mock.mjs` | `scripts/check-no-mock.test.ts` (pass, 2 × fail, missing folder); manual: real `dist/` OK, mock build fails as expected. |
 | 12 | No app code uses storage | E2E "AC 12" (Chromium + WebKit). |
 | 13 | `.env.example`, `.gitignore`, `src/` folders (`.gitkeep`) | Inspection. |
-| 14 | `.github/workflows/ci.yml` | Not yet run on GitHub (nothing pushed). |
+| 14 | `.github/workflows/ci.yml` | Green on GitHub: PR #1, run 47919839346. |
 
 **Decisions and deviations**
 - **MSW worker file:** served in dev and emitted only in mock builds by MSW's own Vite plugin (`msw/vite`, worker-only mode), so there is no `public/mockServiceWorker.js` to exclude. The intent of `architecture.md` → Mock Google mode is met (the real build has no worker, checked by AC 11). Suggest updating that sentence in `architecture.md`.
