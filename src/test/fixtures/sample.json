@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T10:15:00.000Z",
+  "settings": { "finalDayOverride": null },
+  "services": [
+    {
+      "id": "0b6f3f8e-1c1a-4f5e-9a51-000000000001",
+      "name": "Example Bank",
+      "category": "Bank & payments",
+      "username": "me@example.com",
+      "tiedTo": "Work phone",
+      "accountSettingsUrl": "https://bank.example.com/settings",
+      "critical": true,
+      "status": "In progress",
+      "checklist": { "loginEmail": "Private", "loginPhone": "Work", "twoFactor": "Unknown", "recovery": "N/A" },
+      "passwordInGpm": false,
+      "passwordRemovedFromContacts": false,
+      "importSource": "Manual",
+      "createdAt": "2026-12-07T09:00:00.000Z",
+      "updatedAt": "2026-12-07T10:15:00.000Z"
+    },
+    {
+      "id": "0b6f3f8e-1c1a-4f5e-9a51-000000000002",
+      "name": "Example Streaming",
+      "category": "Streaming & media",
+      "username": "",
+      "tiedTo": "Work email",
+      "accountSettingsUrl": "",
+      "critical": false,
+      "status": "Not started",
+      "checklist": { "loginEmail": "Unknown", "loginPhone": "Unknown", "twoFactor": "Unknown", "recovery": "Unknown" },
+      "passwordInGpm": false,
+      "passwordRemovedFromContacts": false,
+      "importSource": "Manual",
+      "createdAt": "2026-12-07T09:05:00.000Z",
+      "updatedAt": "2026-12-07T09:05:00.000Z"
+    },
+    {
+      "id": "0b6f3f8e-1c1a-4f5e-9a51-000000000003",
+      "name": "Example Gym",
+      "category": "Other",
+      "username": "member-123",
+      "tiedTo": "Unknown",
+      "accountSettingsUrl": "",
+      "critical": false,
+      "status": "Not moved",
+      "checklist": { "loginEmail": "N/A", "loginPhone": "N/A", "twoFactor": "N/A", "recovery": "N/A" },
+      "passwordInGpm": false,
+      "passwordRemovedFromContacts": false,
+      "importSource": "Manual",
+      "createdAt": "2026-12-07T09:10:00.000Z",
+      "updatedAt": "2026-12-07T09:12:00.000Z"
+    }
+  ]
+}

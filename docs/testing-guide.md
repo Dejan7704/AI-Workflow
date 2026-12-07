@@ -5,7 +5,9 @@
 ## Where tests live
 
 - **Unit / component tests:** colocated `src/**/*.{test,spec}.{ts,tsx}` (or a single `tests/` tree—stay consistent with the repo).
-- **Integration / E2E:** (add when introduced, e.g. Playwright under `e2e/`—not required by the stack above).
+- **Integration / E2E:** **Playwright** under `e2e/`, run against `vite preview` (production build, so the CSP is active) in Chromium and WebKit. Google endpoints are mocked with the shared MSW handlers in `src/google/mock/` (the build is `vite build --mode mock`, see `architecture.md` → Mock Google mode); tests never sign in to a real Google account. Used for the password-leak check (PRD AC-R2: inspect network requests, `localStorage`/`sessionStorage`/IndexedDB/cookies and the rendered page), two-device conflict (AC-R8) and page-level accessibility.
+- **Accessibility:** `vitest-axe` in component tests; `@axe-core/playwright` in E2E. No serious or critical violations allowed (AC-R6).
+- **Dates:** mock "today" through the clock in `src/domain/deadline.ts` (or `vi.setSystemTime`), never the real date (AC-R9).
 - **Formal QA plans:** `docs/test-plans/` — from **`create-testplan`**. Each plan must include a **test-to-feature matrix** (test case **TC-*** ↔ story **feature** ↔ **AC**). When executing **`test-story`**, mirror that mapping in the story’s **`-test.md`** report so results stay **test-to-feature** aligned.
 
 ## Commands
