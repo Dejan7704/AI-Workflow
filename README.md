@@ -102,6 +102,31 @@ Use the sequence below for an end-to-end run, or open a single skill when that i
 2. From the repository root: **`node scripts/sync-skills.js`** — refreshes `.cursor/skills`, `.claude/skills`, and `.agents/skills`.
 3. Commit **`skills/`** together with all three mirrors so clones stay consistent across Cursor, Claude Code, Codex, and Replit.
 
+## Example app: Service Migration Tracker
+
+The workshop's example product ([PRD](docs/prd.md), [architecture](docs/architecture.md), [stories](docs/stories/)) lives in `src/` and `e2e/`.
+
+> **Do not enter real data yet.** Until story S-014 has connected and checked real Google, the app runs in **mock Google mode**: sign-in is fake and the Drive file lives in page memory only (gone on reload).
+
+**Prerequisites:** Node.js **> 24.0** (`npm install` refuses older versions via `.npmrc` `engine-strict`).
+
+| Command | What it does |
+|---------|--------------|
+| `npm install` | Install dependencies. Then `npx playwright install chromium webkit` once for E2E. |
+| `npm run dev` | Dev server on **http://localhost:5173** (fixed port; fails if taken). Mock Google mode by default. |
+| `npm test` | Vitest unit and component tests (jsdom, MSW, `vitest-axe`). |
+| `npm run e2e` | Builds the mock app (`vite build --mode mock` → `dist-mock/`), serves it with `vite preview` on port 4173 and runs Playwright in Chromium and WebKit. |
+| `npm run build` | Real production build (`VITE_GOOGLE_MODE=real`) → `dist/`. |
+| `npm run check:no-mock` | Fails if `dist/` contains mock Google code (`mockServiceWorker`, `fakeTokenClient`). |
+| `npm run typecheck` | TypeScript strict check. |
+| `npm run ci` | All of the above, in CI order. |
+
+**Mock Google mode** (see `docs/architecture.md` → Mock Google mode):
+- Settings live in `.env.local` (copy from [.env.example](.env.example)). `VITE_GOOGLE_MODE=mock` is the default for dev and tests.
+- **Sign in** with the "Sign in with Google" button: no Google pop-up appears, and you are signed in at once as `owner@example.test`. The header shows a "Mock mode — not saved to Google" badge. `?mockScenario=consent-denied` shows the sign-in error instead.
+- `?seed=<fixture>` starts the in-memory Drive file with a fixture from `src/test/fixtures/` (`empty`, `sample`), e.g. http://localhost:5173/?seed=sample. An unknown name shows an error.
+- `?mockScenario=<name>` forces a failure: `consent-denied`, `userinfo-fails`, `drive-5xx`, `drive-401`, `conflict`.
+
 ---
 
 *(c) by CodeCubicle.ch & ProAgile.se, 2026 — AI Workflow workshop*

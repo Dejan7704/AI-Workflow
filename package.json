@@ -1,0 +1,46 @@
+{
+  "name": "service-migration-tracker",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Personal tracker for moving private services off a work phone number and work email (see docs/prd.md).",
+  "engines": {
+    "node": ">24.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:mock": "vite build --mode mock --outDir dist-mock",
+    "preview": "vite preview",
+    "preview:mock": "vite preview --outDir dist-mock --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "check:no-mock": "node scripts/check-no-mock.mjs dist",
+    "ci": "npm run typecheck && npm test && npm run build && npm run check:no-mock && npm run e2e"
+  },
+  "dependencies": {
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.14",
+    "@types/node": "26.6.11",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@vitejs/plugin-react": "5.2.0",
+    "babel-plugin-react-compiler": "1.0.0",
+    "jsdom": "31.0.1",
+    "msw": "3.0.9",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "7.3.8",
+    "vitest": "5.1.2",
+    "vitest-axe": "0.1.0"
+  }
+}
